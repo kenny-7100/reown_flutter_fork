@@ -70,13 +70,14 @@ class _ModalContainerState extends State<ModalContainer> {
           right: 24.0,
           bottom: 24.0,
         ),
-        child: ClipRRect(
-          borderRadius: innerContainerBorderRadius,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: themeColors.grayGlass005, width: 1),
-              color: themeColors.background125,
-            ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border.all(color: Color(0xff1f1f1f), width: 1),
+            borderRadius: innerContainerBorderRadius,
+            color: themeColors.background125,
+          ),
+          child: ClipRRect(
+            borderRadius: innerContainerBorderRadius,
             child: Stack(
               children: [
                 TransitionContainer(
