@@ -51,6 +51,7 @@ class ModalNavbar extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          SizedBox(height: 14),
           SafeArea(
             left: true,
             right: true,
