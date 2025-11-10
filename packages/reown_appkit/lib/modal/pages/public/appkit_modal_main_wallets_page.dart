@@ -17,8 +17,10 @@ import 'package:reown_appkit/modal/widgets/navigation/navbar_action_button.dart'
 import 'package:reown_appkit/reown_appkit.dart';
 
 class ReownAppKitModalMainWalletsPage extends StatefulWidget {
-  const ReownAppKitModalMainWalletsPage()
+  const ReownAppKitModalMainWalletsPage({this.onBack})
     : super(key: KeyConstants.walletListShortPageKey);
+
+  final VoidCallback? onBack;
 
   @override
   State<ReownAppKitModalMainWalletsPage> createState() =>
@@ -77,7 +79,10 @@ class _AppKitModalMainWalletsPageState
       title: isSignIn ? 'Sign in' : 'Wallet Connect',
       leftAction: NavbarActionButton(
         asset: 'lib/modal/assets/icons/chevron_left.svg',
-        action: () => {},
+        action: () {
+          service.closeModal();
+          widget.onBack?.call();
+        },
       ),
       divider: false,
       safeAreaLeft: true,
