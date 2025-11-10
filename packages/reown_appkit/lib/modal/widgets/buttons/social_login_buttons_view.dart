@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:reown_appkit/modal/constants/style_constants.dart';
 import 'package:reown_appkit/modal/pages/all_social_logins.dart';
 import 'package:reown_appkit/modal/pages/social_login_page.dart';
 import 'package:reown_appkit/modal/utils/asset_util.dart';
@@ -39,12 +38,12 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
         visible: emailEnabled,
         child: Column(
           children: [
-            const SizedBox.square(dimension: kListViewSeparatorHeight),
+            const SizedBox.square(dimension: 12.0),
             EmailLoginButton(
               onTap: () => _initSocialLogin(AppKitSocialOption.Email),
               title: 'Continue with email',
             ),
-            const SizedBox.square(dimension: kListViewSeparatorHeight),
+            const SizedBox.square(dimension: 12.0),
           ],
         ),
       );
@@ -52,7 +51,7 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
     if (socialOptions.length == 1) {
       return Column(
         children: [
-          const SizedBox.square(dimension: kListViewSeparatorHeight),
+          const SizedBox.square(dimension: 12.0),
           Visibility(
             visible: emailEnabled,
             child: EmailLoginButton(
@@ -60,7 +59,7 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
               title: 'Continue with Email',
             ),
           ),
-          const SizedBox.square(dimension: kListViewSeparatorHeight),
+          const SizedBox.square(dimension: 12.0),
           (socialOptions.first == AppKitSocialOption.Farcaster)
               ? FarcasterLoginButton(
                   onTap: () => _initSocialLogin(AppKitSocialOption.Farcaster),
@@ -74,7 +73,7 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
                   onTap: () => _initSocialLogin(socialOptions.first),
                   title: 'Continue with ${socialOptions.first.name}',
                 ),
-          const SizedBox.square(dimension: kListViewSeparatorHeight),
+          const SizedBox.square(dimension: 12.0),
         ],
       );
     }
@@ -152,7 +151,7 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
                 }
                 return Column(
                   children: [
-                    const SizedBox.square(dimension: kListViewSeparatorHeight),
+                    const SizedBox.square(dimension: 12.0),
                     (socialOptions.first == AppKitSocialOption.Farcaster)
                         ? FarcasterLoginButton(
                             onTap: () => _initSocialLogin(socialOptions.first),
@@ -172,11 +171,11 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
             ),
             Column(
               children: [
-                const SizedBox.square(dimension: kListViewSeparatorHeight),
+                const SizedBox.square(dimension: 12.0),
                 Row(children: _buttonsWithDivider(secondRowList)),
               ],
             ),
-            const SizedBox.square(dimension: kListViewSeparatorHeight),
+            const SizedBox.square(dimension: 12.0),
           ],
         );
       },
@@ -192,7 +191,7 @@ class _SocialLoginButtonsViewState extends State<SocialLoginButtonsView> {
       spacedWidgets.add(widgets[i]);
       if (i < widgets.length - 1) {
         spacedWidgets.add(
-          const SizedBox.square(dimension: kListViewSeparatorHeight),
+          const SizedBox.square(dimension: 12.0),
         );
       }
     }
