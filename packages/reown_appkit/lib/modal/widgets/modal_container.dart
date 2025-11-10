@@ -66,9 +66,9 @@ class _ModalContainerState extends State<ModalContainer> {
     return ResponsiveContainer(
       child: Padding(
         padding: const EdgeInsets.only(
-          left: 24.0,
-          right: 24.0,
-          bottom: 24.0,
+          left: 20.0,
+          right: 20.0,
+          bottom: 20.0,
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
