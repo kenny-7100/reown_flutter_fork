@@ -95,6 +95,7 @@ class _AppKitModalMainWalletsPageState
       //     event: ClickWalletHelpEvent(),
       //   ),
       // ),
+      divider: false,
       safeAreaLeft: true,
       safeAreaRight: true,
       body: ExplorerServiceItemsListener(
