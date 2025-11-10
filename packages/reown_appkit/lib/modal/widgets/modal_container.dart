@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:reown_appkit/modal/theme/public/appkit_modal_theme.dart';
-import 'package:reown_appkit/modal/utils/platform_utils.dart';
 import 'package:reown_appkit/modal/widgets/toast/toast_presenter.dart';
 import 'package:reown_appkit/modal/widgets/widget_stack/i_widget_stack.dart';
 import 'package:reown_appkit/modal/widgets/widget_stack/transition_container.dart';
@@ -61,15 +60,8 @@ class _ModalContainerState extends State<ModalContainer> {
   Widget build(BuildContext context) {
     final themeColors = ReownAppKitModalTheme.colorsOf(context);
     final radiuses = ReownAppKitModalTheme.radiusesOf(context);
-    final bottomSheet = PlatformUtils.isBottomSheet();
-    final isTabletSize = PlatformUtils.isTablet(context);
     final maxRadius = min(radiuses.radiusM, 36.0);
-    final innerContainerBorderRadius = bottomSheet && !isTabletSize
-        ? BorderRadius.only(
-            topLeft: Radius.circular(maxRadius),
-            topRight: Radius.circular(maxRadius),
-          )
-        : BorderRadius.all(Radius.circular(maxRadius));
+    final innerContainerBorderRadius = BorderRadius.all(Radius.circular(maxRadius));
 
     return ResponsiveContainer(
       child: Padding(
