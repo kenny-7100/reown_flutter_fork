@@ -13,6 +13,7 @@ import 'package:reown_appkit/modal/widgets/modal_provider.dart';
 import 'package:reown_appkit/modal/widgets/lists/wallets_list.dart';
 import 'package:reown_appkit/modal/widgets/value_listenable_builders/explorer_service_items_listener.dart';
 import 'package:reown_appkit/modal/widgets/navigation/navbar.dart';
+import 'package:reown_appkit/modal/widgets/navigation/navbar_action_button.dart';
 import 'package:reown_appkit/reown_appkit.dart';
 
 class ReownAppKitModalMainWalletsPage extends StatefulWidget {
@@ -74,13 +75,10 @@ class _AppKitModalMainWalletsPageState
     final isSignIn = _emailEnabled || _socialsEnabled;
     return ModalNavbar(
       title: isSignIn ? 'Sign in' : 'Connect wallet',
-      // leftAction: NavbarActionButton(
-      //   asset: 'lib/modal/assets/icons/help.svg',
-      //   action: () => _widgetStack.push(
-      //     const AboutWallets(),
-      //     event: ClickWalletHelpEvent(),
-      //   ),
-      // ),
+      leftAction: NavbarActionButton(
+        asset: 'lib/modal/assets/icons/chevron_left.svg',
+        action: () => {},
+      ),
       divider: false,
       safeAreaLeft: true,
       safeAreaRight: true,
