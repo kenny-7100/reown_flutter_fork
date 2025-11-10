@@ -57,8 +57,8 @@ class WalletListItem extends StatelessWidget {
                     ),
                     child: Center(
                       child: SizedBox(
-                        width: 30.0,
-                        height: 30.0,
+                        width: 27.0,
+                        height: 27.0,
                         child: ListAvatar(
                           borderRadius: radiuses.radius4XS,
                           imageUrl: imageUrl,
