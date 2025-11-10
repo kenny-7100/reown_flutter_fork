@@ -51,9 +51,7 @@ class BaseListItem extends StatelessWidget {
           backgroundColor:
               backgroundColor ??
               WidgetStateProperty.all<Color>(
-                hightlighted
-                    ? themeColors.accenGlass015
-                    : themeColors.grayGlass002,
+                Colors.transparent,
               ),
           overlayColor:
               backgroundColor ??
@@ -61,6 +59,10 @@ class BaseListItem extends StatelessWidget {
           shadowColor: WidgetStateProperty.all<Color>(themeColors.grayGlass002),
           shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
+              side: BorderSide(
+                color: Color(0xff1f1f1f),
+                width: 1.0,
+              ),
               borderRadius: BorderRadius.circular(radiuses.radiusXS),
             ),
           ),
