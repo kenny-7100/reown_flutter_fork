@@ -47,13 +47,13 @@ class WalletsList extends StatelessWidget {
     final walletsListItems = isLoading
         ? loadingList.map(
             (listItem) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              padding: const EdgeInsets.symmetric(horizontal: 0.0),
               child: listItem,
             ),
           )
         : itemList.map(
             (wallet) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4.0),
+              padding: const EdgeInsets.symmetric(horizontal: 0.0),
               child: VisibilityChecker(
                 enabled: GetIt.I<IAnalyticsService>().isEnabled,
                 onVisible: () {
@@ -94,7 +94,7 @@ class WalletsList extends StatelessWidget {
 
     return ListView.separated(
       padding: const EdgeInsets.symmetric(
-        horizontal: kPadding8,
+        horizontal: 24.0,
         vertical: kPadding12,
       ),
       itemBuilder: (context, index) {

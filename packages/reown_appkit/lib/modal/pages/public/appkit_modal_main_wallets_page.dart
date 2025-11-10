@@ -139,7 +139,7 @@ class _AppKitModalMainWalletsPageState
               firstItem: Visibility(
                 visible: _emailEnabled || _socialsEnabled,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
                   child: Column(
                     children: [SocialLoginButtonsView(), _LoginDivider()],
                   ),
@@ -148,7 +148,7 @@ class _AppKitModalMainWalletsPageState
               itemList: itemsToShow.toList(),
               bottomItems: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
                   child:
                       (!_showMainWallets && (_emailEnabled || _socialsEnabled))
                       ? AllWalletsItem(
