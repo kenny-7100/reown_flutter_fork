@@ -74,7 +74,7 @@ class _AppKitModalMainWalletsPageState
 
     final isSignIn = _emailEnabled || _socialsEnabled;
     return ModalNavbar(
-      title: isSignIn ? 'Sign in' : 'Connect wallet',
+      title: isSignIn ? 'Sign in' : 'Wallet Connect',
       leftAction: NavbarActionButton(
         asset: 'lib/modal/assets/icons/chevron_left.svg',
         action: () => {},
