@@ -62,41 +62,44 @@ class ModalNavbar extends StatelessWidget {
                 valueListenable: _widgetStack.onRenderScreen,
                 builder: (context, render, _) {
                   if (!render) return SizedBox.shrink();
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      _widgetStack.canPop() && !noBack
-                          ? NavbarActionButton(
-                              asset: 'lib/modal/assets/icons/chevron_left.svg',
-                              action: onBack ?? _widgetStack.pop,
-                            )
-                          : (leftAction ??
-                                const SizedBox.square(
-                                  dimension: kNavbarHeight,
-                                )),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () => onTapTitle?.call(),
-                          child: Center(
-                            child: Text(
-                              title,
-                              style: themeData.textStyles.paragraph600.copyWith(
-                                color: themeColors.foreground100,
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _widgetStack.canPop() && !noBack
+                            ? NavbarActionButton(
+                                asset: 'lib/modal/assets/icons/chevron_left.svg',
+                                action: onBack ?? _widgetStack.pop,
+                              )
+                            : (leftAction ??
+                                  const SizedBox.square(
+                                    dimension: kNavbarHeight,
+                                  )),
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => onTapTitle?.call(),
+                            child: Center(
+                              child: Text(
+                                title,
+                                style: themeData.textStyles.paragraph600.copyWith(
+                                  color: themeColors.foreground100,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                      noClose
-                          ? const SizedBox.square(dimension: kNavbarHeight)
-                          : NavbarActionButton(
-                              asset: 'lib/modal/assets/icons/close.svg',
-                              action: () {
-                                ModalProvider.of(context).instance.closeModal();
-                              },
-                            ),
-                      Row(children: rightActions),
-                    ],
+                        noClose
+                            ? const SizedBox.square(dimension: kNavbarHeight)
+                            : NavbarActionButton(
+                                asset: 'lib/modal/assets/icons/close.svg',
+                                action: () {
+                                  ModalProvider.of(context).instance.closeModal();
+                                },
+                              ),
+                        Row(children: rightActions),
+                      ],
+                    ),
                   );
                 },
               ),
