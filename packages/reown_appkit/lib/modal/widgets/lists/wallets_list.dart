@@ -93,6 +93,8 @@ class WalletsList extends StatelessWidget {
     }
 
     return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.symmetric(
         horizontal: 24.0,
         vertical: 24.0,

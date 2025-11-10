@@ -9,7 +9,6 @@ import 'package:reown_appkit/modal/constants/key_constants.dart';
 import 'package:reown_appkit/modal/constants/style_constants.dart';
 import 'package:reown_appkit/modal/widgets/buttons/social_login_buttons_view.dart';
 import 'package:reown_appkit/modal/widgets/widget_stack/i_widget_stack.dart';
-import 'package:reown_appkit/modal/widgets/miscellaneous/responsive_container.dart';
 import 'package:reown_appkit/modal/widgets/modal_provider.dart';
 import 'package:reown_appkit/modal/widgets/lists/wallets_list.dart';
 import 'package:reown_appkit/modal/widgets/value_listenable_builders/explorer_service_items_listener.dart';
@@ -71,10 +70,6 @@ class _AppKitModalMainWalletsPageState
   @override
   Widget build(BuildContext context) {
     final service = ModalProvider.of(context).instance;
-    final isPortrait = ResponsiveData.isPortrait(context);
-    double maxHeight = isPortrait
-        ? (kListItemHeight * 6)
-        : ResponsiveData.maxHeightOf(context);
 
     final isSignIn = _emailEnabled || _socialsEnabled;
     return ModalNavbar(
@@ -92,53 +87,29 @@ class _AppKitModalMainWalletsPageState
       body: ExplorerServiceItemsListener(
         builder: (context, initialised, items, _) {
           if (!initialised) {
-            return ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: maxHeight),
-              child: const WalletsList(isLoading: true, itemList: []),
-            );
+            return const WalletsList(isLoading: true, itemList: []);
           }
           if (!_showMainWallets && (_emailEnabled || _socialsEnabled)) {
             items.clear();
           }
           final itemsCount = min(kShortWalletListCount, items.length);
-          if (itemsCount < kShortWalletListCount) {
-            maxHeight = kListItemHeight * (itemsCount + 1.5);
-          }
-          if (_emailEnabled) {
-            maxHeight += kListItemHeight;
-          } else {
-            maxHeight -= 10.0;
-          }
-          if (_socialsEnabled) {
-            final length = _socials.length;
-            if (length <= 4) {
-              maxHeight += (kListItemHeight * 2);
-            } else {
-              maxHeight += (kListItemHeight * 3);
-            }
-          } else {
-            maxHeight += 30.0;
-          }
           final itemsToShow = items.getRange(0, itemsCount);
-          return ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: maxHeight),
-            child: WalletsList(
-              onTapWallet: (data) {
-                service.selectWallet(data);
-                _widgetStack.push(const ConnectWalletPage());
-              },
-              firstItem: Visibility(
-                visible: _emailEnabled || _socialsEnabled,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
-                  child: Column(
-                    children: [SocialLoginButtonsView(), _LoginDivider()],
-                  ),
+          return WalletsList(
+            onTapWallet: (data) {
+              service.selectWallet(data);
+              _widgetStack.push(const ConnectWalletPage());
+            },
+            firstItem: Visibility(
+              visible: _emailEnabled || _socialsEnabled,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 0.0),
+                child: Column(
+                  children: [SocialLoginButtonsView(), _LoginDivider()],
                 ),
               ),
-              itemList: itemsToShow.toList(),
-              bottomItems: [],
             ),
+            itemList: itemsToShow.toList(),
+            bottomItems: [],
           );
         },
       ),
