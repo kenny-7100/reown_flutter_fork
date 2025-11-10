@@ -62,7 +62,7 @@ sealed class ReownAppKitModalColors with _$ReownAppKitModalColors {
     foreground300: Color(0xFF6E7777),
     //
     background100: Color(0xFF121313),
-    background125: Color(0xFF191A1A),
+    background125: Color(0xFF131313),
     background150: Color(0xFF1E1F1F),
     background175: Color(0xFF222525),
     background200: Color(0xFF272A2A),
