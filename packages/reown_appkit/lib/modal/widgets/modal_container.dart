@@ -60,7 +60,7 @@ class _ModalContainerState extends State<ModalContainer> {
   Widget build(BuildContext context) {
     final themeColors = ReownAppKitModalTheme.colorsOf(context);
     final radiuses = ReownAppKitModalTheme.radiusesOf(context);
-    final maxRadius = min(radiuses.radiusM, 36.0);
+    final maxRadius = 24.0;
     final innerContainerBorderRadius = BorderRadius.all(Radius.circular(maxRadius));
 
     return ResponsiveContainer(
