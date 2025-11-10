@@ -167,6 +167,10 @@ class ReownAppKitModal
   AppKitSocialOption? _pendingSocialLogin;
 
   late final List<ReownAppKitModalWalletInfo> _customWallets;
+  VoidCallback? _onBack;
+
+  @override
+  VoidCallback? get onBackCallback => _onBack;
 
   ReownAppKitModal({
     required BuildContext context,
@@ -176,6 +180,7 @@ class ReownAppKitModal
     bool? enableAnalytics,
     SIWEConfig? siweConfig,
     FeaturesConfig? featuresConfig,
+    VoidCallback? onBack,
     @Deprecated(
       'requiredNamespaces are automatically assigned to optionalNamespaces. Considering using only optionalNamespaces',
     )
@@ -221,6 +226,7 @@ class ReownAppKitModal
     _getBalance = getBalanceFallback;
     _disconnectOnDispose = disconnectOnDispose;
     _customWallets = customWallets;
+    _onBack = onBack;
 
     _appKit =
         appKit ??

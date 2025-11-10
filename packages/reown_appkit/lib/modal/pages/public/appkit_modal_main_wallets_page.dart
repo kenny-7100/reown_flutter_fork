@@ -17,10 +17,8 @@ import 'package:reown_appkit/modal/widgets/navigation/navbar_action_button.dart'
 import 'package:reown_appkit/reown_appkit.dart';
 
 class ReownAppKitModalMainWalletsPage extends StatefulWidget {
-  const ReownAppKitModalMainWalletsPage({this.onBack})
+  const ReownAppKitModalMainWalletsPage()
     : super(key: KeyConstants.walletListShortPageKey);
-
-  final VoidCallback? onBack;
 
   @override
   State<ReownAppKitModalMainWalletsPage> createState() =>
@@ -81,7 +79,7 @@ class _AppKitModalMainWalletsPageState
         asset: 'lib/modal/assets/icons/chevron_left.svg',
         action: () {
           service.closeModal();
-          widget.onBack?.call();
+          service.onBackCallback?.call();
         },
       ),
       divider: false,

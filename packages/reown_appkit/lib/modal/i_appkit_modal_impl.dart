@@ -64,6 +64,9 @@ abstract class IReownAppKitModal with ChangeNotifier {
   /// The currently selected wallet.
   ReownAppKitModalWalletInfo? get selectedWallet;
 
+  /// The callback to be called when the back button is pressed on the main wallets page.
+  VoidCallback? get onBackCallback;
+
   /// Sets up the explorer and appKit if they already been initialized.
   Future<void> init();
 

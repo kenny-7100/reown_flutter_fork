@@ -256,6 +256,9 @@ class _MyHomePageState extends State<MyHomePage> {
     _addOrRemoveNetworks(linkModeEnabled);
 
     _appKitModal = ReownAppKitModal(
+      onBack: () {
+        debugPrint("😄 1234");
+      },
       context: context,
       appKit: _appKit,
       logLevel: LogLevel.all,
