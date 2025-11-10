@@ -84,6 +84,7 @@ class _AppKitModalMainWalletsPageState
       divider: false,
       safeAreaLeft: true,
       safeAreaRight: true,
+      safeAreaBottom: false,
       body: ExplorerServiceItemsListener(
         builder: (context, initialised, items, _) {
           if (!initialised) {
