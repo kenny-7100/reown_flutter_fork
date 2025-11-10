@@ -88,13 +88,13 @@ class _AppKitModalMainWalletsPageState
     final isSignIn = _emailEnabled || _socialsEnabled;
     return ModalNavbar(
       title: isSignIn ? 'Sign in' : 'Connect wallet',
-      leftAction: NavbarActionButton(
-        asset: 'lib/modal/assets/icons/help.svg',
-        action: () => _widgetStack.push(
-          const AboutWallets(),
-          event: ClickWalletHelpEvent(),
-        ),
-      ),
+      // leftAction: NavbarActionButton(
+      //   asset: 'lib/modal/assets/icons/help.svg',
+      //   action: () => _widgetStack.push(
+      //     const AboutWallets(),
+      //     event: ClickWalletHelpEvent(),
+      //   ),
+      // ),
       safeAreaLeft: true,
       safeAreaRight: true,
       body: ExplorerServiceItemsListener(
