@@ -26,7 +26,6 @@ class BaseListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeColors = ReownAppKitModalTheme.colorsOf(context);
-    final radiuses = ReownAppKitModalTheme.radiusesOf(context);
     return Semantics(
       // Semantic label for Maestro
       label: onTap != null
@@ -63,7 +62,7 @@ class BaseListItem extends StatelessWidget {
                 color: Color(0xff1f1f1f),
                 width: 1.0,
               ),
-              borderRadius: BorderRadius.circular(radiuses.radiusXS),
+              borderRadius: BorderRadius.circular(12.0),
             ),
           ),
           padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
