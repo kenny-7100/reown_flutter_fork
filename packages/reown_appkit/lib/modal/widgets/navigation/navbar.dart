@@ -85,6 +85,7 @@ class ModalNavbar extends StatelessWidget {
                                 title,
                                 style: themeData.textStyles.paragraph600.copyWith(
                                   color: themeColors.foreground100,
+                                  fontSize: 24,
                                 ),
                               ),
                             ),
