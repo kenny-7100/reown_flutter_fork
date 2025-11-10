@@ -107,40 +107,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return ReownAppKitModalTheme(
-      isDarkMode: _isDarkMode,
-      themeData: _isCustomTheme
-          ? ReownAppKitModalThemeData(
-              darkColors: ReownAppKitModalColors.darkMode.copyWith(
-                accent100: const Color.fromARGB(255, 55, 186, 149),
-                accent090: const Color.fromARGB(255, 55, 186, 149),
-                accent080: const Color.fromARGB(255, 55, 186, 149),
-                grayGlass100: const Color.fromARGB(255, 55, 186, 149),
-                // Main Modal's background color
-                background125: const Color.fromARGB(255, 0, 0, 0),
-                // Main Modal's text
-                foreground100: const Color.fromARGB(255, 55, 186, 149),
-                // Secondary Modal's text
-                foreground125: const Color.fromARGB(255, 255, 255, 255),
-                foreground200: const Color.fromARGB(255, 255, 255, 255),
-                foreground300: const Color.fromARGB(255, 255, 255, 255),
-              ),
-              lightColors: ReownAppKitModalColors.darkMode.copyWith(
-                accent100: const Color.fromARGB(255, 55, 186, 149),
-                accent090: const Color.fromARGB(255, 55, 186, 149),
-                accent080: const Color.fromARGB(255, 55, 186, 149),
-                grayGlass100: const Color.fromARGB(255, 55, 186, 149),
-                // Main Modal's background color
-                background125: const Color.fromARGB(255, 255, 255, 255),
-                // Main Modal's text
-                foreground100: const Color.fromARGB(255, 55, 186, 149),
-                // Secondary Modal's text
-                foreground125: const Color.fromARGB(255, 0, 0, 0),
-                foreground200: const Color.fromARGB(255, 0, 0, 0),
-                foreground300: const Color.fromARGB(255, 0, 0, 0),
-              ),
-              radiuses: ReownAppKitModalRadiuses.square,
-            )
-          : null,
+      isDarkMode: true,
       child: MaterialApp(
         navigatorObservers: [SentryNavigatorObserver()],
         title: StringConstants.appTitle,
