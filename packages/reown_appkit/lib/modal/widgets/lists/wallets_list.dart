@@ -101,7 +101,7 @@ class WalletsList extends StatelessWidget {
         return SizedBox(width: 1000.0, child: items[index]);
       },
       separatorBuilder: (_, index) =>
-          SizedBox.square(dimension: kListViewSeparatorHeight),
+          SizedBox.square(dimension: 12.0),
       itemCount: items.length,
     );
   }
