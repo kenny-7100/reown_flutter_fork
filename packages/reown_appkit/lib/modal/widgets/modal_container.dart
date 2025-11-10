@@ -72,20 +72,27 @@ class _ModalContainerState extends State<ModalContainer> {
         : BorderRadius.all(Radius.circular(maxRadius));
 
     return ResponsiveContainer(
-      child: ClipRRect(
-        borderRadius: innerContainerBorderRadius,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            border: Border.all(color: themeColors.grayGlass005, width: 1),
-            color: themeColors.background125,
-          ),
-          child: Stack(
-            children: [
-              TransitionContainer(
-                child: _isLoading ? const ContentLoading() : _currentScreen!,
-              ),
-              const ToastPresenter(),
-            ],
+      child: Padding(
+        padding: const EdgeInsets.only(
+          left: 24.0,
+          right: 24.0,
+          bottom: 24.0,
+        ),
+        child: ClipRRect(
+          borderRadius: innerContainerBorderRadius,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border.all(color: themeColors.grayGlass005, width: 1),
+              color: themeColors.background125,
+            ),
+            child: Stack(
+              children: [
+                TransitionContainer(
+                  child: _isLoading ? const ContentLoading() : _currentScreen!,
+                ),
+                const ToastPresenter(),
+              ],
+            ),
           ),
         ),
       ),
