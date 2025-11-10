@@ -882,6 +882,7 @@ class ReownAppKitModal
 
     final childWidget = theme == null
         ? ReownAppKitModalTheme(
+            isDarkMode: true, // Force dark mode
             themeData: themeData,
             child: ModalContainer(startWidget: showWidget),
           )

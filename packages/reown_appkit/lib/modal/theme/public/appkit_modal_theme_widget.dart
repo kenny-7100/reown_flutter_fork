@@ -8,7 +8,7 @@ class ReownAppKitModalTheme extends InheritedWidget {
     super.key,
     required super.child,
     this.themeData,
-    this.isDarkMode = false,
+    this.isDarkMode = true, // Default to dark mode
   });
 
   final ReownAppKitModalThemeData? themeData;
@@ -36,10 +36,8 @@ class ReownAppKitModalTheme extends InheritedWidget {
 
   static ReownAppKitModalColors colorsOf(BuildContext context) {
     final ReownAppKitModalTheme? theme = maybeOf(context);
-    if (theme?.isDarkMode == true) {
-      return theme?.themeData?.darkColors ?? ReownAppKitModalColors.darkMode;
-    }
-    return theme?.themeData?.lightColors ?? ReownAppKitModalColors.lightMode;
+    // Always use dark mode colors
+    return theme?.themeData?.darkColors ?? ReownAppKitModalColors.darkMode;
   }
 
   static ReownAppKitModalRadiuses radiusesOf(BuildContext context) {
