@@ -25,19 +25,29 @@ class NavbarActionButton extends StatelessWidget {
       dimension: dimension,
       child:
           child ??
-          IconButton(
-            onPressed: action,
-            padding: const EdgeInsets.all(0.0),
-            visualDensity: VisualDensity.compact,
-            icon: SvgPicture.asset(
-              asset,
-              package: 'reown_appkit',
-              colorFilter: ColorFilter.mode(
-                color ?? themeColors.foreground100,
-                BlendMode.srcIn,
+          Center(
+            child: Container(
+              width: 44.0,
+              height: 44.0,
+              decoration: BoxDecoration(
+                color: Color(0xFF181818),
+                shape: BoxShape.circle,
               ),
-              width: 18.0,
-              height: 18.0,
+              child: IconButton(
+                onPressed: action,
+                padding: const EdgeInsets.all(0.0),
+                visualDensity: VisualDensity.compact,
+                icon: SvgPicture.asset(
+                  asset,
+                  package: 'reown_appkit',
+                  colorFilter: ColorFilter.mode(
+                    color ?? themeColors.foreground100,
+                    BlendMode.srcIn,
+                  ),
+                  width: 14.0,
+                  height: 14.0,
+                ),
+              ),
             ),
           ),
     );
