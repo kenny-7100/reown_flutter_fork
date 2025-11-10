@@ -3,22 +3,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:reown_appkit/modal/pages/about_wallets.dart';
 import 'package:reown_appkit/modal/pages/connect_wallet_page.dart';
-import 'package:reown_appkit/modal/services/analytics_service/models/analytics_event.dart';
-import 'package:reown_appkit/modal/services/explorer_service/i_explorer_service.dart';
 import 'package:reown_appkit/modal/services/magic_service/i_magic_service.dart';
 import 'package:reown_appkit/modal/constants/key_constants.dart';
 import 'package:reown_appkit/modal/constants/style_constants.dart';
 import 'package:reown_appkit/modal/widgets/buttons/social_login_buttons_view.dart';
-import 'package:reown_appkit/modal/widgets/icons/rounded_icon.dart';
 import 'package:reown_appkit/modal/widgets/widget_stack/i_widget_stack.dart';
 import 'package:reown_appkit/modal/widgets/miscellaneous/responsive_container.dart';
 import 'package:reown_appkit/modal/widgets/modal_provider.dart';
-import 'package:reown_appkit/modal/widgets/lists/list_items/all_wallets_item.dart';
-import 'package:reown_appkit/modal/widgets/lists/list_items/wallet_item_chip.dart';
 import 'package:reown_appkit/modal/widgets/lists/wallets_list.dart';
-import 'package:reown_appkit/modal/widgets/navigation/navbar_action_button.dart';
 import 'package:reown_appkit/modal/widgets/value_listenable_builders/explorer_service_items_listener.dart';
 import 'package:reown_appkit/modal/widgets/navigation/navbar.dart';
 import 'package:reown_appkit/reown_appkit.dart';
@@ -35,7 +28,6 @@ class ReownAppKitModalMainWalletsPage extends StatefulWidget {
 class _AppKitModalMainWalletsPageState
     extends State<ReownAppKitModalMainWalletsPage> {
   IMagicService get _magicService => GetIt.I<IMagicService>();
-  IExplorerService get _explorerService => GetIt.I<IExplorerService>();
   IWidgetStack get _widgetStack => GetIt.I<IWidgetStack>();
 
   @override
@@ -78,7 +70,6 @@ class _AppKitModalMainWalletsPageState
 
   @override
   Widget build(BuildContext context) {
-    final themeColors = ReownAppKitModalTheme.colorsOf(context);
     final service = ModalProvider.of(context).instance;
     final isPortrait = ResponsiveData.isPortrait(context);
     double maxHeight = isPortrait
@@ -146,63 +137,7 @@ class _AppKitModalMainWalletsPageState
                 ),
               ),
               itemList: itemsToShow.toList(),
-              bottomItems: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 0.0),
-                  child:
-                      (!_showMainWallets && (_emailEnabled || _socialsEnabled))
-                      ? AllWalletsItem(
-                          title: 'Continue with a wallet',
-                          semanticsLabel: 'ContinueWithWallet',
-                          titleAlign: TextAlign.center,
-                          leading: RoundedIcon(
-                            padding: 10.0,
-                            assetPath:
-                                'lib/modal/assets/icons/regular/wallet.svg',
-                            assetColor: themeColors.foreground100,
-                            circleColor: Colors.transparent,
-                            borderColor: Colors.transparent,
-                          ),
-                          onTap: () {
-                            _widgetStack.push(
-                              const ReownAppKitModalAllWalletsPage(),
-                              event: ClickAllWalletsEvent(),
-                            );
-                          },
-                        )
-                      : AllWalletsItem(
-                          semanticsLabel: 'AllWallets',
-                          trailing: (items.length <= kShortWalletListCount)
-                              ? null
-                              : ValueListenableBuilder<int>(
-                                  valueListenable:
-                                      _explorerService.totalListings,
-                                  builder: (context, value, _) {
-                                    return WalletItemChip(
-                                      value: value.lazyCount,
-                                    );
-                                  },
-                                ),
-                          onTap: () {
-                            if (items.length <= kShortWalletListCount) {
-                              _widgetStack.push(
-                                const ReownAppKitModalQRCodePage(),
-                                event: SelectWalletEvent(
-                                  name: 'WalletConnect',
-                                  platform: AnalyticsPlatform.qrcode,
-                                  view: 'Connect',
-                                ),
-                              );
-                            } else {
-                              _widgetStack.push(
-                                const ReownAppKitModalAllWalletsPage(),
-                                event: ClickAllWalletsEvent(),
-                              );
-                            }
-                          },
-                        ),
-                ),
-              ],
+              bottomItems: [],
             ),
           );
         },
@@ -231,12 +166,5 @@ class _LoginDivider extends StatelessWidget {
         Expanded(child: Divider(color: themeColors.grayGlass005, height: 0.0)),
       ],
     );
-  }
-}
-
-extension on int {
-  String get lazyCount {
-    if (this <= 10) return toString();
-    return '${toString().substring(0, toString().length - 1)}0+';
   }
 }
