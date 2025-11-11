@@ -29,7 +29,6 @@
         <package android:name="co.bacoor.keyring"/>
         <package android:name="com.lobstr.client"/>
         <package android:name="com.mathwallet.android"/>
-        <package android:name="com.unstoppabledomains.manager"/>
         <package android:name="com.hashhalli.obvious"/>
         <package android:name="com.fireblocks.client"/>
         <package android:name="com.ambire.wallet"/>
