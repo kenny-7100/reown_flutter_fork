@@ -110,9 +110,9 @@ class WalletListItem extends StatelessWidget {
                   Text(
                     title,
                     style: themeData.textStyles.paragraph500.copyWith(
-                      color: onTap == null
-                          ? themeColors.foreground200
-                          : themeColors.foreground100,
+                      fontSize: 16.0,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.white,
                     ),
                   ),
                   const SizedBox.square(dimension: 4.0),
