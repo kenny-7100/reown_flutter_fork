@@ -3,7 +3,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:reown_appkit/modal/theme/public/appkit_modal_theme.dart';
 import 'package:reown_appkit/modal/widgets/avatars/wallet_avatar.dart';
-import 'package:reown_appkit/modal/widgets/icons/rounded_icon.dart';
 import 'package:reown_appkit/modal/widgets/lists/list_items/base_list_item.dart';
 
 class WalletListItem extends StatelessWidget {
@@ -29,7 +28,6 @@ class WalletListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeData = ReownAppKitModalTheme.getDataOf(context);
-    final themeColors = ReownAppKitModalTheme.colorsOf(context);
     final radiuses = ReownAppKitModalTheme.radiusesOf(context);
     return BaseListItem(
       semanticsLabel: title,
@@ -40,59 +38,30 @@ class WalletListItem extends StatelessWidget {
           const SizedBox.square(dimension: 8.0),
           Visibility(
             visible: !hideAvatar,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                    top: 8.0,
-                    right: 8.0,
-                    bottom: 8.0,
-                  ),
-                  child: Container(
-                    width: 40.0,
-                    height: 40.0,
-                    decoration: BoxDecoration(
-                      color: Color(0xff1f1f1f),
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                    child: Center(
-                      child: SizedBox(
-                        width: 27.0,
-                        height: 27.0,
-                        child: ListAvatar(
-                          borderRadius: radiuses.radius4XS,
-                          imageUrl: imageUrl,
-                        ),
-                      ),
+            child: Padding(
+              padding: const EdgeInsets.only(
+                top: 8.0,
+                right: 8.0,
+                bottom: 8.0,
+              ),
+              child: Container(
+                width: 40.0,
+                height: 40.0,
+                decoration: BoxDecoration(
+                  color: Color(0xff1f1f1f),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                child: Center(
+                  child: SizedBox(
+                    width: 27.0,
+                    height: 27.0,
+                    child: ListAvatar(
+                      borderRadius: radiuses.radius4XS,
+                      imageUrl: imageUrl,
                     ),
                   ),
                 ),
-                Visibility(
-                  visible: showCheckmark,
-                  child: Positioned(
-                    bottom: 6,
-                    right: 6,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: themeColors.background150,
-                        borderRadius: BorderRadius.all(Radius.circular(30.0)),
-                      ),
-                      padding: const EdgeInsets.all(1.0),
-                      clipBehavior: Clip.antiAlias,
-                      child: RoundedIcon(
-                        assetPath: 'lib/modal/assets/icons/checkmark.svg',
-                        assetColor: themeColors.success100,
-                        circleColor: themeColors.success100.withValues(
-                          alpha: 0.3,
-                        ),
-                        borderColor: themeColors.background150,
-                        padding: 2.0,
-                        size: 15.0,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           Expanded(
